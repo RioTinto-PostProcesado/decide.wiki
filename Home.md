@@ -10,3 +10,6 @@
 
 ## Tutor 
 David Benavides Cuevas
+
+## Otros
+[Repositorio](https://github.com/RioTinto-PostProcesado/decide)
