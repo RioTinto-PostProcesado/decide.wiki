@@ -4,3 +4,4 @@
 3. [Gestión de incidencias](https://github.com/RioTinto-PostProcesado/decide/wiki/Gesti%C3%B3n-de-incidencias)
 4. [Gestión del código fuente](https://github.com/RioTinto-PostProcesado/decide/wiki/Gesti%C3%B3n-del-c%C3%B3digo-fuente)
 5. [Gestión de la construcción e integración continua](https://github.com/RioTinto-PostProcesado/decide/wiki/Gesti%C3%B3n-de-la-construcci%C3%B3n-e-integraci%C3%B3n-continua)
+6. [Gestión de liberaciones, despliegue y entregas](https://github.com/RioTinto-PostProcesado/decide/wiki/Gesti%C3%B3n-de-liberaciones,-despliegue-y-entregas)
