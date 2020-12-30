@@ -6,3 +6,4 @@
 5. [Gestión de la construcción e integración continua](https://github.com/RioTinto-PostProcesado/decide/wiki/Gesti%C3%B3n-de-la-construcci%C3%B3n-e-integraci%C3%B3n-continua)
 6. [Gestión de liberaciones, despliegue y entregas](https://github.com/RioTinto-PostProcesado/decide/wiki/Gesti%C3%B3n-de-liberaciones,-despliegue-y-entregas)
 7. [Ejercicio de propuesta de cambio](https://github.com/RioTinto-PostProcesado/decide/wiki/Ejercicio-de-propuesta-de-cambio)
+8. [Conclusiones y trabajo futuro](https://github.com/RioTinto-PostProcesado/decide/wiki/Conclusiones-y-trabajo-futuro)
