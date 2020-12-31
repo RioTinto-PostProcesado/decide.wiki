@@ -1,4 +1,14 @@
-## Visión global del proceso de desarrollo (1.500 palabras aproximadamente)
+# Visión global del proceso de desarrollo (1.500 palabras aproximadamente)
+
+Las distintas modificaciones e incrementos del sistema se ha ido realizando a lo largo de una serie de milestones.
+
+## M1 ## 
+
+En este primer incremento se ha explicado a nuestro tutor los cambios que esperamos poder realizar a lo largo del desarrollo
+
+## M2 ## 
+## M3 ## 
+## M4 ## 
 
 ## Entorno de desarrollo (800 palabras aproximadamente)
 
