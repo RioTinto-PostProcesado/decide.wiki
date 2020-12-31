@@ -27,3 +27,5 @@ Siendo de vital importancia que el sistema sea capaz de soportar distintos tipos
 * decide-full-tinto-votaciones
 
 ## Descripción del sistema (1500 palabras aprox)
+
+Desarrollar un poco el sistema y poner los cambios realizados.
