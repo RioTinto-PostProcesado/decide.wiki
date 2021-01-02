@@ -2,8 +2,8 @@
 
 En el repositorio de este equipo se ha subido el proyecto del equipo Decide-RioTinto-PostProcesado en el cuál se ha dado solución a los siguiente ejercicios propuestos por parte del profesorado:
 
-* Aplicar paridad a los resultados (F)
-* Aplicar la ley d'Hont (M)
+* Aplicar paridad a los resultados 
+* Aplicar la ley d'Hont 
 * Aplicar algoritmo de recuento borda, esto afecta al módulo de votación
 * Soportar diferentes tipos de votación, multiples preguntas, etc
 
@@ -26,6 +26,3 @@ Siendo de vital importancia que el sistema sea capaz de soportar distintos tipos
 * decide-full-tinto-visualización
 * decide-full-tinto-votaciones
 
-## Descripción del sistema (1500 palabras aprox)
-
-Desarrollar un poco el sistema y poner los cambios realizados.
