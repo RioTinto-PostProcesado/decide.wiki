@@ -4,9 +4,12 @@ Las distintas modificaciones e incrementos del sistema se ha ido realizando a lo
 
 ## M1 ## 
 
-En este primer incremento se ha explicado a nuestro tutor los cambios que esperamos poder realizar a lo largo del desarrollo
+En este primer incremento se ha explicado a nuestro tutor los cambios que esperamos poder realizar a lo largo del desarrollo en los diferentes milestones
 
 ## M2 ## 
+
+1. **Ley d'Hont.** Realizado por Pablo Leal Díaz y Fernando López Morato
+
 ## M3 ## 
 ## M4 ## 
 
