@@ -1,6 +1,27 @@
-## Descripción del sistema (1500 palabras aprox)
+## Descripción del sistema 
 
-Desarrollar un poco el sistema y poner los cambios realizados.
+Distintas implementaciones realizadas
+
+## **Ley d'Hont**
+
+Es un sistema de reparto de escaños entre los distintos partidos participantes en una votación, en nuestro caso son las opciones.
+A continuación mostramos la función desarrollada:
+
+`def dhont(self, options, escanio):
+        #Añadimos escaños para todas las opciones
+        for opt in options:
+            opt['escanio'] = 0
+
+        #Para cada escaño se hacen los calculos para averiguar que opción corresponde con el escaño
+        for i in range(escanio):
+            max(options, 
+                key = lambda x : x['votes'] / (x['escanio'] + 1.0))['escanio'] += 1
+
+        #Se ordenan las opciones según los escaños
+        options.sort(key=lambda x: -x['escanio'])
+        return Response(options)`
+
+Para comprobar los resultados
 
 # Visión global del proceso de desarrollo (1.500 palabras aproximadamente)
 
