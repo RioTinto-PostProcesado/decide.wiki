@@ -1,3 +1,7 @@
+## Descripción del sistema (1500 palabras aprox)
+
+Desarrollar un poco el sistema y poner los cambios realizados.
+
 # Visión global del proceso de desarrollo (1.500 palabras aproximadamente)
 
 Las distintas modificaciones e incrementos del sistema se ha ido realizando a lo largo de una serie de milestones.
