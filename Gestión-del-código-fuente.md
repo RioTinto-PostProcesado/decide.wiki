@@ -27,3 +27,8 @@ Feature: Método sin_paridad impletado por completo; #5
 El método sin_paridad(self,options) ha sido completamente implementado
 ~~~
 
+## Guía y gestión del repositorio
+
+A la hora de trabajar, cada miembro del equipo se creará su propia rama siguiendo la nomenclatura postproc-uvus, para así centrarnos primero en nuestro subsistema y segundo para que cada componente del equipo pueda trabajar en sus funciones asignadas sin molestar a nigún compañero o que le dificulten el trabajo.
+
+Una vez cada componente realice sus tareas asignadas, el código se corregirá por el resto de miembros del equipo y se pondrá en común en la rama develop, para así de nuevo una vez juntado todo y revisado, se pondrá en común con los otros 3 subsistemas con los que trabajamos en la rama master.  
