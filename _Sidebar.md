@@ -1,5 +1,5 @@
 [Home ](https://github.com/RioTinto-PostProcesado/decide/wiki)
-1. Diario del equipo
+1. [Diario del equipo](https://github.com/RioTinto-PostProcesado/decide/wiki/Diario-del-equipo)
 2. [Información](https://github.com/RioTinto-PostProcesado/decide/wiki/Informaci%C3%B3n)
 3. [Desarrollo](https://github.com/RioTinto-PostProcesado/decide/wiki/Desarrollo)
 4. [Gestión de incidencias](https://github.com/RioTinto-PostProcesado/decide/wiki/Gesti%C3%B3n-de-incidencias)
