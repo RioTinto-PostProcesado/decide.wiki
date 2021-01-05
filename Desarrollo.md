@@ -21,7 +21,10 @@ En este primer incremento se ha explicado a nuestro tutor los cambios que espera
 
 ## M2 ## 
 
-1. **Ley d'Hont.** Realizado por Pablo Leal Díaz y Fernando López Morato
+1. **Algoritmo Recuento borda.** Realizado por Pablo Leal Díaz y Guillermo Pavón Vargas
+2. **Ley d'Hont.** Realizado por Pablo Leal Díaz y Fernando López Morato
+3. **Aplicar paridad a los resultados.** Realizado por Alejandro Gómez Caballero y Antonio Javier Moreno González
+
 
 ## M3 ## 
 ## M4 ## 
