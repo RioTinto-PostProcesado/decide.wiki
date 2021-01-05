@@ -2,6 +2,105 @@
 
 Distintas implementaciones realizadas
 
+## **Aplicar paridad a los resultados.**
+
+~~~
+def paridad(self, options):
+
+        out = []
+
+        for opt in options:
+            out.append({
+                **opt,
+                'paridad': [],
+            })
+                    
+        for i in out:
+            escanios = i['postproc']
+            candidatos = i['candidatos']
+            listaHombres = []
+            listaMujeres = []
+            h=0
+            m=0
+            paridad = True
+
+            # Almacenamos en dos listas los hombres y las mujeres
+            for candi in candidatos:
+                if candi['sexo'] == 'hombre':
+                    listaHombres.append(candi)
+                elif candi['sexo'] == 'mujer':
+                    listaMujeres.append(candi)
+
+            check = self.checkPorcentajeParidad(listaHombres, listaMujeres)
+
+            if ~check:
+                out = {'message' : 'No se cumplen los ratios de paridad 60%-40%'}
+                break
+
+            # Recorremos todos los escanios disponibles      
+            while escanios > 0:
+                # Si existe paridad en ese momento
+                if paridad:
+                    # Si la cantidad de mujeres incluidas es menor que la cantidad de mujeres
+                    if m < len(listaMujeres):
+                        i['paridad'].append(listaMujeres[m])
+                        m = m + 1
+                    # Si no, se aniade un hombre y se pone la paridad a False
+                    else:
+                        i['paridad'].append(listaHombres[h])
+                        h = h + 1
+                    paridad = False
+               
+                # Si no existe paridad en ese momento   
+                else:
+                    # Si el numero de hombres es menor que el numero de hombres en la lista, se aniade un hombre
+                    if h < len(listaHombres):
+                        i['paridad'].append(listaHombres[h])
+                        h = h + 1
+                    # En caso contrario, se aniade una mujer y vuelve a existir paridad en la lista
+                    else:
+                        i['paridad'].append(listaMujeres[m])
+                        m = m + 1  
+                    paridad = True
+                    
+                # Cuenta regresiva de los escanios    
+                escanios -= 1
+        return out
+~~~
+
+## **Ley d'Hont**
+
+~~~
+def dhondt(self, options, escanio):
+        """
+        Sistema d'Hondt es un método para asignar escaños en las listas electorales. 
+        Se caracteriza por dividir sucesivamente los totales de los votos obtenidos por los distintos partidos
+        y asignándo los escaños a los promedios más altos.
+         *escanio:10 
+         * options: [
+            {
+             option: Option 1,
+             number: 1,
+             votes: 20,
+            }
+           ]
+        """
+        #Para cada opcion se le añaden escaños
+        for opt in options:
+            opt['escanio'] = 0
+
+        #Para asignar escaños, se realiza la división entre los vosotros que tiene cada opción y los escaños (inicialmente se divide entre 1)
+        #El mayor cociente se lleva el escaño
+        for i in range(escanio):
+            max(options, 
+                key = lambda x : x['votes'] / (x['escanio'] + 1.0))['escanio'] += 1
+
+        #Se ordenan las opciones según los escaños
+        options.sort(key=lambda x: -x['escanio'])
+        return Response(options)
+~~~
+
+
 ## **Algoritmo Recuento borda.**
 
 ~~~
@@ -33,17 +132,74 @@ def borda(self, options):
         return Response(res)
 ~~~
 
-## **Ley d'Hont**
 
+## **Método sin paridad de los resultados.**
 
-Es un sistema de reparto de escaños entre los distintos partidos participantes en una votación, en nuestro caso son las opciones.
-A continuación mostramos la función desarrollada:
+~~~
+def sin_paridad(self, options):
 
-Para comprobar los resultados
+        """
+        Metodo que devolverá el resultado de las votaciones sin tener en 
+        cuenta la paridad de las personas presentadas a la votación
+        * options: [
+            {
+             option: str,
+             number: int,
+             votes: int,
+             ...extraparams
+            }
+        """
 
-## **Aplicar paridad a los resultados.**
+        out = []
 
+        for opt in options:
 
+            out.append({
+                **opt,
+                'paridad': [],
+            })
+
+        for i in out:
+
+            escanyos = i['postproc']
+            presentados = i['presentados']
+            x = 0
+
+            while escanyos > 0:
+              
+                i['paridad'].append(presentados[x])
+                x = x + 1
+
+                escanyos = escanyos - 1 
+
+        return out
+~~~
+
+## **Verificación del porcentaje representado en las elecciones.**
+
+~~~
+ef porcentaje_hombre_mujer(self, hombres, mujeres):
+        
+        """
+        Metodo que devolverá:
+            True: Si el porcentaje de hombres y mujeres está equilibrado entre 60%-40%
+            False: En caso contrario
+        Inputs: 
+            hombres: Array con los hombres candidatos en la votación
+            mujeres: Array con las mujeres candidatas en la votación
+        """
+
+        #Obtenemos el total de participantes y sus porcentajes según sexo
+        total = len(hombres) + len(mujeres)
+        porcentaje_hombres = len(hombres)/total
+        porcentaje_mujeres = len(mujeres)/total
+
+        #Si se cumplen las estadísticas determinadas devolveremos True, en caso contrario, False
+        if (porcentaje_hombres < 0.4) | (porcentaje_mujeres < 0.4):
+            return False
+        else:
+            return True
+~~~
 
 
 
