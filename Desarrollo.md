@@ -1,4 +1,4 @@
-## Descripción del sistema 
+# Descripción del sistema 
 
 Distintas implementaciones realizadas
 
@@ -178,7 +178,7 @@ def sin_paridad(self, options):
 ## **Verificación del porcentaje representado en las elecciones.**
 
 ~~~
-ef porcentaje_hombre_mujer(self, hombres, mujeres):
+def porcentaje_hombre_mujer(self, hombres, mujeres):
         
         """
         Metodo que devolverá:
@@ -203,7 +203,7 @@ ef porcentaje_hombre_mujer(self, hombres, mujeres):
 
 
 
-# Visión global del proceso de desarrollo (1.500 palabras aproximadamente)
+# Visión global del proceso de desarrollo 
 
 Las distintas modificaciones e incrementos del sistema se ha ido realizando a lo largo de una serie de milestones.
 
@@ -221,6 +221,6 @@ En este primer incremento se ha explicado a nuestro tutor los cambios que espera
 ## M3 ## 
 ## M4 ## 
 
-## Entorno de desarrollo (800 palabras aproximadamente)
+# Entorno de desarrollo (800 palabras aproximadamente)
 
 Para el entorno de desarrollo el equipo ha trabajado con distintas herramientas, como primer objetivo ha tenido que tener descargado [Virtual Box](https://www.virtualbox.org/), es necesario tener un entorno Linux virtualizado para trabajar con Decide. También ha sido necesario el registro en [Travis ](https://travis-ci.com/) para realizar distintos tests sobre nuestro trabajar y poder encontrar errores. Ha sido necesario el uso de [heroku](https://dashboard.heroku.com/apps) para que fuese posible desplegar la aplicación. Por último, el equipo ha utilizado Visual Studio Code como entorno de desarrollo para hacer los cambios necesarios de código.
