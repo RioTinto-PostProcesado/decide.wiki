@@ -10,6 +10,7 @@ En el repositorio de este equipo se ha subido el proyecto del equipo Decide-RioT
 
 Estas funciones se encontrarán más detalladamente en el apartado de [Desarrollo](https://github.com/RioTinto-PostProcesado/decide/wiki/Desarrollo)
 
+### Indicadores del proyecto
 
 | Miembro del equipo | Horas | Commits | Loc | Test | Issues | Incremento |
 | --- | --- | --- | --- | --- | --- | --- |
