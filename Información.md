@@ -7,8 +7,6 @@ En el repositorio de este equipo se ha subido el proyecto del equipo Decide-RioT
 * Aplicar algoritmo de recuento borda, esto afecta al módulo de votación
 * Soportar diferentes tipos de votación, multiples preguntas, etc
 
-Siendo de vital importancia que el sistema sea capaz de soportar distintos tipos de respuestas, múltiples preguntas, multirespuesta. Al ser un proceso coordinado con otros grupos que además, depende de nuestros resultados.
-
 
 | Miembro del equipo | Horas | Commits | Loc | Test | Issues | Incremento |
 | --- | --- | --- | --- | --- | --- | --- |
