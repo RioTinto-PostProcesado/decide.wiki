@@ -2,7 +2,13 @@
 
 Distintas implementaciones realizadas
 
+## **Algoritmo Recuento borda.**
+
 ## **Ley d'Hont**
+
+## **Aplicar paridad a los resultados.**
+
+
 
 Es un sistema de reparto de escaños entre los distintos partidos participantes en una votación, en nuestro caso son las opciones.
 A continuación mostramos la función desarrollada:
