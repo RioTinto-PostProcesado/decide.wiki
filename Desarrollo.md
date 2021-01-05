@@ -6,16 +6,15 @@ Distintas implementaciones realizadas
 
 ## **Ley d'Hont**
 
-## **Aplicar paridad a los resultados.**
-
-
 
 Es un sistema de reparto de escaños entre los distintos partidos participantes en una votación, en nuestro caso son las opciones.
 A continuación mostramos la función desarrollada:
 
-
-
 Para comprobar los resultados
+
+## **Aplicar paridad a los resultados.**
+
+
 
 # Visión global del proceso de desarrollo (1.500 palabras aproximadamente)
 
