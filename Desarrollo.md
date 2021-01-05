@@ -4,6 +4,35 @@ Distintas implementaciones realizadas
 
 ## **Algoritmo Recuento borda.**
 
+~~~
+def borda(self, options):
+        #Añadimos total para todas las opciones
+        for opt in options:
+            opt['total'] = 0
+        #Agrupamos las opciones segun su grupo de votación
+        grp = self.groups(options)
+        res = []
+        #Ordenamos las opciones según el número de votos 
+        for g in grp:
+            lista = sorted(grp[g], key = lambda x:x["votes"])
+            votosTotales = 0
+            #Obtenemos la suma todos los votos
+            for lis in lista:
+                votosTotales +=  lis["votes"]
+
+            cont = 1
+            #Aplicamos el algoritmo de borda
+            for l in lista:
+                tot = votosTotales * cont
+                l['total'] = tot
+                res.append(l)
+                cont += 1
+
+        #Ordenamos todos los votos según su valot total tras aplicar borda
+        res.sort(key=lambda x : x['total'],reverse=True)
+        return Response(res)
+~~~
+
 ## **Ley d'Hont**
 
 
@@ -13,6 +42,8 @@ A continuación mostramos la función desarrollada:
 Para comprobar los resultados
 
 ## **Aplicar paridad a los resultados.**
+
+
 
 
 
