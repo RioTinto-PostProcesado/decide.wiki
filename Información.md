@@ -1,6 +1,6 @@
 ## Resumen ejecutivo 
 
-En el repositorio de este equipo se ha subido el proyecto del equipo Decide-RioTinto-PostProcesado en el cuál se ha dado solución a los siguiente ejercicios propuestos por parte del profesorado:
+En el repositorio de este equipo se ha subido el proyecto del equipo Decide-RioTinto-PostProcesado en el cuál se pretende dar solución a los siguiente ejercicios propuestos por parte del profesorado, entre otros:
 
 * Aplicar paridad a los resultados 
 * Aplicar la ley d'Hont 
