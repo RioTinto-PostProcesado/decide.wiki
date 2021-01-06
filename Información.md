@@ -7,6 +7,8 @@ En el repositorio de este equipo se ha subido el proyecto del equipo Decide-RioT
 * Algoritmo recuento borda: proceso electoral, cuyo algoritmo consiste en elegir un número n igual o inferior al número de candidatos. Cada elector hace una lista de n candidatos por orden de preferencia. Al primero de la lista se le atribuyen n puntos, al segundo n - 1 y así sucesivamente, hasta el n de la lista al que se asigna 1 punto. El resultado de cada candidato es la suma de los puntos que haya obtenido. Será elegido el o los candidatos que obtengan mayor número de puntos.
 * Método sin paridad de los resultados: metodo que devolverá el resultado de las votaciones sin tener en cuenta la paridad de las personas presentadas a la votación.
 * Verificación del porcentaje representado en las elecciones:  este método se encarga de verificar si se cumple un porcentaje equilibrado entre hombres y mujeres (40% - 60%)
+* Método Sainte-Laguë:  este método devuelve el resultado de las votaciones ordenando los resultados por escaños o asientos, pero usando como divisores los números impares.
+* Diferentes tipos de votación:
 
 Estas funciones se encontrarán más detalladamente en el apartado de [Desarrollo](https://github.com/RioTinto-PostProcesado/decide/wiki/Desarrollo)
 
