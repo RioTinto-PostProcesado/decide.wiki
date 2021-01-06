@@ -2,7 +2,7 @@
 El equipo  tiene establecido que cada vez que realice una función, añada mas métodos o nuevas funcionalidades a código ya escrito, realice un commit para subir esta nueva información al repositorio, usando como formato el siguiente:
 
 ~~~
-<type>: <subject> [; <issue>]
+<type>: <subject> ; <issue>
 
 <body>
 ~~~
