@@ -5,7 +5,8 @@ Para llevar a cabo un cambio en el repositorio, los pasos a seguir son los sigui
 3. Realizar el cambio en donde se requiera
 4. Ejecutamos el test creado, en la consola:
 ~~~
-./manage.py test --exe postproc         //postproc porque es el subsistema con el que trabajamos en este equipo y donde tenemos los tests
+./manage.py test --exe postproc         
+//postproc porque es el subsistema con el que trabajamos en este equipo y donde tenemos los tests
 ~~~
 5. Una vez pasado el test:
 ~~~
