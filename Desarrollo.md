@@ -345,13 +345,14 @@ def test_dhondt(self):
             ]
         }
 
-expected_result = [
-            { "option": "Option 1", "number": 1, "votes": 20, "escanio": 5 },
-            { "option": "Option 2", "number": 2, "votes": 11, "escanio": 2 },
-            { "option": "Option 4", "number": 4, "votes": 10, "escanio": 2 },
-            { "option": "Option 5", "number": 5, "votes": 5, "escanio": 1 },
-            { "option": "Option 3", "number": 3, "votes": 0, "escanio": 0 },
+        expected_result = [
+                { "option": "Option 1", "number": 1, "votes": 20, "escanio": 5 },
+                { "option": "Option 2", "number": 2, "votes": 11, "escanio": 2 },
+                { "option": "Option 4", "number": 4, "votes": 10, "escanio": 2 },
+                { "option": "Option 5", "number": 5, "votes": 5, "escanio": 1 },
+                { "option": "Option 3", "number": 3, "votes": 0, "escanio": 0 },
         ]
+
         data = {
             "type": "DHONDT",
             "escanio": "10",
@@ -364,13 +365,13 @@ expected_result = [
             ]
         }
 
-expected_result = [
-            { "option": "Option 1", "number": 1, "votes": 5, "escanio": 3 },
-            { "option": "Option 5", "number": 5, "votes": 5, "escanio": 3 },
-            { "option": "Option 3", "number": 3, "votes": 3, "escanio": 1 },
-            { "option": "Option 4", "number": 4, "votes": 2, "escanio": 1 },
-            { "option": "Option 2", "number": 2, "votes": 0, "escanio": 0 },
-            { "option": "Option 6", "number": 6, "votes": 1, "escanio": 0 },
+        expected_result = [
+                { "option": "Option 1", "number": 1, "votes": 5, "escanio": 3 },
+                { "option": "Option 5", "number": 5, "votes": 5, "escanio": 3 },
+                { "option": "Option 3", "number": 3, "votes": 3, "escanio": 1 },
+                { "option": "Option 4", "number": 4, "votes": 2, "escanio": 1 },
+                { "option": "Option 2", "number": 2, "votes": 0, "escanio": 0 },
+                { "option": "Option 6", "number": 6, "votes": 1, "escanio": 0 },
         ]
 ~~~
 3. **Aplicar paridad a los resultados.** Realizado por Alejandro Gómez Caballero 
