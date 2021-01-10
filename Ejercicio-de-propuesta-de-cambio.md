@@ -21,4 +21,6 @@ git push "postproc-uvus"
 git merge develop
 ~~~
 8. Crear un pull request de nuestra rama a develop
-*ACTUALIZAR*
+9. Utilizar Travis para comprobar que la rama develop (finalizada al 100%) no contiene errores
+10. Unir la rama develop con la rama master
+11. Se procede a hacer una pull request con Decide-RioTinto
