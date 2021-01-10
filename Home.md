@@ -1,20 +1,18 @@
-# RioTinto-PostProcesado
+# Decide-RioTinto-PostProcesado
 
-## Curso 2020/2021
-## Evolución y gestión de la configuración 
-## Grupo 1
+* grupo 1
+* Curso escolar: 2020/2021
+* Asignatura: Evolución y gestión de la configuración 
+* Milestone en el que se entrega la documentación: M3
+
 
 ## Integrantes del equipo 
-1. José Manuel Escobar Ruesga
-2. Alejandro Gómez Caballero
-3. Pablo Leal Díaz
-4. Fernando López Morato
-5. Antonio Javier Moreno González
-6. Guillermo Pavón Vargas
-
-
-## Tutor 
-David Benavides Cuevas
+* José Manuel Escobar Ruesga
+* Alejandro Gómez Caballero
+* Pablo Leal Díaz
+* Fernando López Morato
+* Antonio Javier Moreno González
+* Guillermo Pavón Vargas
 
 ## Otros
 [Repositorio](https://github.com/RioTinto-PostProcesado/decide)
