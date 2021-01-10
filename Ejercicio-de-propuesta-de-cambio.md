@@ -14,3 +14,11 @@ git add .
 git commit 
 git push "postproc-uvus"
 ~~~
+
+6. Utilizar Travis para comprobar que no hay errores
+7. Unir la rama de cada miembro a la rama develop
+~~~
+git merge develop
+~~~
+8. Crear un pull request de nuestra rama a develop
+*ACTUALIZAR*
