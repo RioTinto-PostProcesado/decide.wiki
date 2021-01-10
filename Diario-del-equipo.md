@@ -1,22 +1,26 @@
-## Curso 2020/2021
-## Evolución y gestión de la configuración 
-## Grupo 1
+# Decide-RioTinto-PostProcesado
+
+* grupo 1
+* Curso escolar: 2020/2021
+* Asignatura: Evolución y gestión de la configuración 
+* Milestone en el que se entrega la documentación: M3
+
 
 ## Integrantes del equipo 
-1. José Manuel Escobar Ruesga
-2. Alejandro Gómez Caballero
-3. Pablo Leal Díaz
-4. Fernando López Morato
-5. Antonio Javier Moreno González
-6. Guillermo Pavón Vargas
+* José Manuel Escobar Ruesga
+* Alejandro Gómez Caballero
+* Pablo Leal Díaz
+* Fernando López Morato
+* Antonio Javier Moreno González
+* Guillermo Pavón Vargas
 
 ## Resumen del total de reuniones
 
-* Total de reuniones: 5
+* Total de reuniones: 7
 * Total de reuniones presenciales: 0
-* Total de reuniones virtuales: 5
+* Total de reuniones virtuales: 7
 * Total de tiempo empleado en reuniones presenciales: 0 horas
-* Total de tiempo empleado en reuniones virtuales: 6 horas aproximadamente (**falta añadir última reunion puesta a punto antes de la defensa**)
+* Total de tiempo empleado en reuniones virtuales: 8 horas 
 
 ## Actas de reuniones
 
@@ -54,11 +58,16 @@ ACTA 2021-01
 * Acuerdos tomados:
   * Acuerdo 2021-01-01: reunión realizada para solución de dudas y otras cuestiones acerca del repositorio
 
-**ültima reunion por realizarse**
-ACTA 2020-01
+ACTA 2021-02
 
-Asistentes: A, B, C
-Acuerdos tomados:
-Acuerdo 2019-01-01: redacción del acuerdo
-..
-Acuerdo 2019-01-NN: redacción del acuerdo
+* Asistentes: José Manuel Escobar , Alejandro Gómez , Pablo Leal , Fernando López , Antonio Javier Moreno , Guillermo Pavón
+* Acuerdos tomados:
+  * Acuerdo 2021-02-01: últimos retoques del código y ramas del repositorio de cara a la defensa
+  * Acuerdo 2021-02-02: resolución de dudas
+
+ACTA 2021-03
+
+* Asistentes: José Manuel Escobar , Alejandro Gómez , Pablo Leal , Fernando López , Antonio Javier Moreno , Guillermo Pavón
+* Acuerdos tomados:
+  * Acuerdo 2021-02-01: primera reunión para la preparación de la defensa del M3
+ 
