@@ -16,5 +16,4 @@
 
 ## Otros
 [Repositorio](https://github.com/RioTinto-PostProcesado/decide)
-[Sistema desplegado]
-[Otro enlace si fuese necesario]
+[Sistema desplegado](https://decide-full-tinto-postproc.herokuapp.com/)
