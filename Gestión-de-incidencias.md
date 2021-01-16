@@ -10,6 +10,7 @@ Las incidencias se crean antes de comenzar el desarrollo, para dejar claro que e
 * Las relacionadas con los métodos de testeo tienen prioridad 2 y las etiquetas asignadas son Documentation y Enhancement
 * Las relacionadas con los métodos de documentación tienen prioridad 3 y la etiqueta asignada Documentation
 * Las relacionadas con las issues de despliegue tienen prioridad 4 y la etiqueta asignada es Deploy
+* Las relacionadas con solucionar errores de Codacy tienen prioridad 4 y la etiqueta asignada son Bug y Enhancement
 
 ### Elementos de las incidencias
 Al crear las issues, los coordinadores asignan los siguientes campos:
@@ -27,6 +28,5 @@ Al crear las issues, los coordinadores asignan los siguientes campos:
   * Done: incidencia acabada.
   * Closed: incidencia relacionada con pull request.
 
-### Incidencias internas
-Este tipo de incidencias son tratadas al menos con un representante por equipo (coordinador preferiblemente) en reunión con todos los subsistemas si la issue afectase a todo el conjunto, sino sólo deberán estar presentes los subsistemas afectados. Estos se encargarán de reunir todas las incidencias que han ido apareciendo dándole una solución en común.
-
+### Incidencias externas
+Al no haber podido realizar ninguna integración con ningún subsistema, el plan elaborado que este equipo tenía inicialmente no ha sido puesto en marcha.
