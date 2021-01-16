@@ -6,6 +6,11 @@ Distintas implementaciones realizadas
 
 ~~~
 def paridad(self, options):
+        """
+            * Definicion: Devuelve la lista de candidatos intercalando hombres y mujeres en el caso de que se cumpla la paridad
+            * Entrada: Json de la votacion
+            * Salida: Lista de candidatos ordenada si hay paridad, mensaje de error si no hay paridad
+        """
 
         out = []
 
@@ -14,14 +19,14 @@ def paridad(self, options):
                 **opt,
                 'paridad': [],
             })
-                    
+
         for i in out:
             escanios = i['postproc']
             candidatos = i['candidatos']
             listaHombres = []
             listaMujeres = []
-            h=0
-            m=0
+            h = 0
+            m = 0
             paridad = True
 
             # Almacenamos en dos listas los hombres y las mujeres
@@ -33,11 +38,11 @@ def paridad(self, options):
 
             check = self.checkPorcentajeParidad(listaHombres, listaMujeres)
 
-            if ~check:
-                out = {'message' : 'No se cumplen los ratios de paridad 60%-40%'}
+            if not check:
+                out = {'message': 'No se cumplen los ratios de paridad 60%-40%'}
                 break
 
-            # Recorremos todos los escanios disponibles      
+            # Recorremos todos los escanios disponibles
             while escanios > 0:
                 # Si existe paridad en ese momento
                 if paridad:
@@ -50,8 +55,8 @@ def paridad(self, options):
                         i['paridad'].append(listaHombres[h])
                         h = h + 1
                     paridad = False
-               
-                # Si no existe paridad en ese momento   
+
+                # Si no existe paridad en ese momento
                 else:
                     # Si el numero de hombres es menor que el numero de hombres en la lista, se aniade un hombre
                     if h < len(listaHombres):
@@ -60,44 +65,62 @@ def paridad(self, options):
                     # En caso contrario, se aniade una mujer y vuelve a existir paridad en la lista
                     else:
                         i['paridad'].append(listaMujeres[m])
-                        m = m + 1  
+                        m = m + 1
                     paridad = True
-                    
-                # Cuenta regresiva de los escanios    
+
+                # Cuenta regresiva de los escanios
                 escanios -= 1
+        
         return out
 ~~~
 
 ## **Ley d'Hont**
 
 ~~~
-def dhondt(self, options, escanio):
+def dhondt(self, options, seats):
         """
-        Sistema d'Hondt es un método para asignar escaños en las listas electorales. 
-        Se caracteriza por dividir sucesivamente los totales de los votos obtenidos por los distintos partidos
-        y asignándo los escaños a los promedios más altos.
-         *escanio:10 
-         * options: [
-            {
-             option: Option 1,
-             number: 1,
-             votes: 20,
-            }
-           ]
+            * Definicion: Asigna escaños en las listas electorales
+            * Entrada: Json de la votación asignando los escaños según corresponda
+            * Salida: Lista de la opciones ordenadas según el número de escaños que posean,
+            de mayor a menor
         """
+        
         #Para cada opcion se le añaden escaños
         for opt in options:
-            opt['escanio'] = 0
+            opt['postproc'] = 0
 
         #Para asignar escaños, se realiza la división entre los vosotros que tiene cada opción y los escaños (inicialmente se divide entre 1)
         #El mayor cociente se lleva el escaño
-        for i in range(escanio):
+        for i in range(seats):
             max(options, 
-                key = lambda x : x['votes'] / (x['escanio'] + 1.0))['escanio'] += 1
+                key = lambda x : x['votes'] / (x['postproc'] + 1.0))['postproc'] += 1
 
         #Se ordenan las opciones según los escaños
-        options.sort(key=lambda x: -x['escanio'])
-        return Response(options)
+        options.sort(key=lambda x: -x['postproc'])
+        out = options
+
+        print(out)
+
+        a = len(options)-1
+        b = 0
+        c = True
+
+        while b < a:
+            if(options[b]['votes'] == options[b+1]['votes']):
+                c = True
+            else:
+                c=False
+                break
+            b = b+1
+
+        if(seats == 0):
+            out = {'message': 'Los escaños son insuficientes'}
+        elif(c == True):
+            out = {'message': 'No hay votos'}
+        elif(len(options) < 2):
+            out = {'message': 'No hay opciones suficientes'}
+
+        return out
 ~~~
 
 
@@ -105,30 +128,38 @@ def dhondt(self, options, escanio):
 
 ~~~
 def borda(self, options):
-        #Añadimos total para todas las opciones
+
+        # Añadimos total para todas las opciones
         for opt in options:
             opt['total'] = 0
-        #Agrupamos las opciones segun su grupo de votación
+
+        # Agrupamos las opciones segun su grupo de votación
         grp = self.groups(options)
         res = []
-        #Ordenamos las opciones según el número de votos 
+
+        # Ordenamos las opciones según el número de votos
         for g in grp:
-            lista = sorted(grp[g], key = lambda x:x["votes"])
+            lista = sorted(grp[g], key=lambda x: x["votes"])
             votosTotales = 0
-            #Obtenemos la suma todos los votos
+
+            # Obtenemos la suma todos los votos
             for lis in lista:
-                votosTotales +=  lis["votes"]
+                votosTotales += lis["votes"]
 
             cont = 1
-            #Aplicamos el algoritmo de borda
+            # Aplicamos el algoritmo de borda
             for l in lista:
                 tot = votosTotales * cont
                 l['total'] = tot
                 res.append(l)
                 cont += 1
 
-        #Ordenamos todos los votos según su valot total tras aplicar borda
-        res.sort(key=lambda x : x['total'],reverse=True)
+        # Ordenamos todos los votos según su valot total tras aplicar borda
+        res.sort(key=lambda x: x['total'], reverse=True)
+
+        if(len(options) < 2):
+            res = {'message': 'No hay opciones suficientes'}
+
         return Response(res)
 ~~~
 
@@ -139,15 +170,9 @@ def borda(self, options):
 def sin_paridad(self, options):
 
         """
-        Metodo que devolverá el resultado de las votaciones sin tener en 
-        cuenta la paridad de las personas presentadas a la votación
-        * options: [
-            {
-             option: str,
-             number: int,
-             votes: int,
-             ...extraparams
-            }
+            * Definicion: Calcula los miembros electos
+            * Entrada: Json de la votacion procesada
+            * Salida: Lista de candidatos ordenada
         """
 
         out = []
@@ -162,7 +187,7 @@ def sin_paridad(self, options):
         for i in out:
 
             escanyos = i['postproc']
-            presentados = i['presentados']
+            presentados = i['candidatos']
             x = 0
 
             while escanyos > 0:
@@ -172,52 +197,126 @@ def sin_paridad(self, options):
 
                 escanyos = escanyos - 1 
 
-        return out
+        return out  
 ~~~
 
 ## **Verificación del porcentaje representado en las elecciones.**
 
 ~~~
-def porcentaje_hombre_mujer(self, hombres, mujeres):
-        
+def checkPorcentajeParidad(self, hombres, mujeres):
         """
-        Metodo que devolverá:
-            True: Si el porcentaje de hombres y mujeres está equilibrado entre 60%-40%
-            False: En caso contrario
-        Inputs: 
-            hombres: Array con los hombres candidatos en la votación
-            mujeres: Array con las mujeres candidatas en la votación
+            * Definicion: Comprueba si se cumplen los porcentajes minimos de hombres y mujeres
+            * Entrada: Lista de hombres y de mujeres en la votacion
+            * Salida: True si se cumple la paridad, False si no se cumple
         """
+        total = len(hombres)+len(mujeres)
 
-        #Obtenemos el total de participantes y sus porcentajes según sexo
-        total = len(hombres) + len(mujeres)
-        porcentaje_hombres = len(hombres)/total
-        porcentaje_mujeres = len(mujeres)/total
+        porcentajeHombres = len(hombres)/total
+        porcentajeMujeres = len(mujeres)/total
 
-        #Si se cumplen las estadísticas determinadas devolveremos True, en caso contrario, False
-        if (porcentaje_hombres < 0.4) | (porcentaje_mujeres < 0.4):
-            return False
-        else:
-            return True
+        return not (porcentajeMujeres < 0.4 or porcentajeHombres < 0.4)
 ~~~
 
 ## **Método Sainte-Laguë.**
 
 ~~~
 def sainteLague(self, options, seats):
+        """
+            * Definicion: Dado un numero de partido con sus votos correspondientes, devuelve los escaños
+            o asientos asignados a cada uno utilizando el algoritmo de SainteLague.
+            * Entrada: Json de la votacion, y asientos a dividir.
+            * Salida: Asientos divididos entre los partidos según sus votos.
+        """
 
+        out = []
 
-    """
-        Metodo que devolverá el resultado de las votaciones ordenando los resultados
-        por escaños o asientos, pero usando como divisores los números impares.
-        * options: [
-            {
-             option: str,
-             number: int,
-             votes: int,
-             ...extraparams
-            }
-    """
+        for opt in options:
+
+            out.append({
+                **opt,
+
+                'postproc': 0,
+            })
+
+        out.sort(key=lambda x: -x['votes'])
+
+        asientos = seats
+
+        if(asientos <= 0):
+
+            out = {'message': 'Los escaños son insuficientes'}
+
+            return out
+
+        while asientos > 0:
+
+            actual = 0
+
+            i = 1
+
+            odd = 1
+
+            while i < len(out):
+
+                # Calcula los escaños de los partidos selecionados
+
+                primerValor = out[actual]['votes'] / \
+                    (out[actual]['postproc'] + odd)
+
+                segundoValor = out[i]['votes'] / (out[i]['postproc'] + odd)
+
+                if (primerValor >= segundoValor):
+
+                    # Compara el valor de los partidos selecionados
+
+                    i = i + 1
+
+                    odd = odd+2
+
+                else:
+
+                    # Pasa a comparar a los siguientes partidos
+
+                    actual = i
+
+                    i = i + 1
+
+                    odd = odd+2
+
+            out[actual]['postproc'] = out[actual]['postproc'] + \
+                1  # Asigna un escaño al partido correspondiente
+
+            asientos = asientos - 1  # Descuenta un asiento a los totales
+        
+        if(len(options) < 2):
+            out = {'message': 'No hay opciones suficientes'}
+
+        return out
+~~~
+
+## **Ordenar las votaciones.**
+
+~~~
+def order(self, options):
+        """
+            * options: [
+                {
+                 option: str,
+                 number: int,
+                 votes: int,
+                 ...extraparams
+                }
+            * Definición: Método que devolverá el resultado de las votaciones, asignando mayor valor de
+            postprocesado a aquellas opciones con las posiciones más altas en votación. La votación de orden
+            consistirá en ordenar las opciones sugeridas siguiendo un criterio determinado (por ejemplo,
+            preferencia). En caso de que todas las opciones empataran por una cantidad de votos menor a la suma
+            de todas las puntuaciones posibles (por ejemplo, para 3 opciones, menos de 6 votos), devolverá un
+            mensaje de error.
+            * Entrada: votos totales por cada eleccion (es decir, la suma total de los puestos obtenidos por
+            cada opción en las votaciones, de forma que las opciones con menos votos serán las que obtuvieran
+            posiciones más altas).
+            * Salida: lista con las opciones y sus valores de postprocesado correspondientes.
+        """
 
         out = []
 
@@ -229,67 +328,121 @@ def sainteLague(self, options, seats):
 
         out.sort(key=lambda x: -x['votes'])
 
-        se = seats;       #Numero de escaños (asientos) totales
+        max = len(options)*1000
 
-        while se > 0:
+        a = 0
+        b = len(options)
+        c = 0
+        d = False
+        e = 0
 
-            i = 1;
+        while b != 0:
+            c = c+b
+            b = b-1
 
-            odd= 1;      #Genera que los dividores sean siempre impares
-
-            actual = 0;
-
-            while i < len(out):
-
-                valor1 = out[actual]['votes'] / (out[actual]['postproc'] + odd);
-
-                comparador = out[i]['votes'] / (out[i]['postproc'] + odd);
-
-                if (valor1 >= comparador):
-
-                    i = i + 1;
-
-                    odd= odd + 2;
-
-                else:
-
-                    actual = i;
-
-                    odd= odd + 2;
-
-                out[actual]['postproc'] = out[actual]['postproc'] + 1;  #Le concede un escaño a la opcion
-
-            se = se - 1;     #Va descontando escaños
-
-        return out    
-~~~
-
-## **Soportar distintos tipos de votaciones.**
-
-~~~
-def order(self, options):
-        out = []
-
-        for opt in options:
-            out.append({
-                **opt,
-                'postproc': 0,
-            });
-
-        out.sort(key=lambda x: -x['votes'])
-
-        max=len(options)*1000
-
-        a=0
+        while e < (len(out)-1):
+            if(out[e]['votes'] == out[e+1]['votes'] and out[e]['votes'] < c):
+                d=True
+            else:
+                d=False
+                break
+            e = e+1
 
         while a < len(out):
-            postproc_a=max-out[a]['votes']
-            out[a]['postproc']=postproc_a
-            a=a+1
+            postproc_a = max-out[a]['votes']
+            out[a]['postproc'] = postproc_a
+            a = a+1
+
+        if d:
+            out = {'message': 'Los escaños son insuficientes'}
+        elif(len(options) < 2):
+            out = {'message': 'No hay opciones suficientes'}
 
         return out
 ~~~
 
+## **Reparto de escaños simple.**
+
+~~~
+def simple(self, options, seats):
+
+        """
+            * Definicion: Devuelve el número de escaños de una votación según los votos recibidos y los escaños a dividir
+            * Entrada: Json de la votacion y número de escaños disponibles
+            * Salida: Lista ordenada con los resultados de la votación según los escaños conseguidos
+        """
+
+        out = []
+
+        for opt in options:
+
+            out.append({
+                **opt,
+                'postproc': 0,
+            })
+
+        out.sort(key=lambda x: -x['votes'])
+
+        numeroEscanyos = seats
+        numeroVotos = 0
+
+        for votes in out:
+            numeroVotos= numeroVotos + votes['votes']
+
+        # Valor del escaño es igual al número de votos entre el número de escaños
+        valor_escanyo = numeroVotos/numeroEscanyos
+
+        x = 0;        
+
+        #Mientras el número de escaños sea mayor a cero
+        while numeroEscanyos > 0:
+            
+            #Si contador es menor que la longitud de out que intuyo es la cantidad de partidos que se presentan
+            if x < len(out):
+                
+                #Los escaños se sacan truncando los votos entre el valor del escaño 
+                escanyos = math.trunc(out[x]['votes']/valor_escanyo)
+
+                #Voy asignando los escaños según el contador
+                out[x]['postproc'] = escanyos
+
+                #Actualizo el número de escaños
+                numeroEscanyos = numeroEscanyos - escanyos 
+                
+                #Actualizo el contador
+                x = x + 1
+           
+            else:
+
+                #Controlo el partido actual
+                actual = 0
+                i = 1
+
+                while i < len(out):
+
+                    #El valor actual es el valor de los votos del partido del valor actual del escaño menos los escaños actuales del partido 
+                    valor_Actual = out[actual]['votes']/valor_escanyo - out[actual]['postproc']
+                    valor_Comparado = out[i]['votes']/valor_escanyo - out[i]['postproc']
+
+                    if (valor_Actual >= valor_Comparado):
+
+                        i = i + 1
+
+                    else:
+
+                        actual = i
+                        i = i + 1
+
+
+                out[actual]['postproc'] = out[actual]['postproc'] + 1
+
+                numeroEscanyos = numeroEscanyos - 1
+
+        if(len(options) < 2):
+            out = {'message': 'No hay opciones suficientes'}
+
+        return out
+~~~
 
 
 # Visión global del proceso de desarrollo 
@@ -590,7 +743,7 @@ def test_SainteLague2(self):
             { 'option': 'Partido 2', 'number': 2, 'votes': 10, 'postproc': 0 },
         ]
 ~~~
-7. **Soportar diferentes tipos de votaciones.** Realizado por Jose Manuel Escobar Ruesga y Fernando López Morato
+7. **Ordenar las votaciones.** Realizado por Jose Manuel Escobar Ruesga y Fernando López Morato
 ~~~
 def test_order(self):
         """
