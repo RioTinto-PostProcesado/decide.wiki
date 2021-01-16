@@ -9,4 +9,4 @@ Al trabajar con este subsistema y a la vez el sistema del que forma parte, el eq
 
 ## Trabajo futuro
 
-**ACTUALIZAR**
+Para propuestas futuras, el equipo cree que sería de gran utilidad conseguir integrarse con el subsistema de votación, para poder mostrar los distintos tipos de votaciones que se implementen en dicho subsistema, así como trabajar dichas funcionalidades desarrollando backend.
