@@ -630,4 +630,74 @@ def test_order(self):
 
 # Entorno de desarrollo 
 
-Para el entorno de desarrollo el equipo ha trabajado con distintas herramientas, como primer objetivo ha tenido que tener descargado [Virtual Box](https://www.virtualbox.org/), es necesario tener un entorno Linux virtualizado para trabajar con Decide. También ha sido necesario el registro en [Travis ](https://travis-ci.com/) para realizar distintos tests sobre nuestro trabajar y poder encontrar errores. Ha sido necesario el uso de [heroku](https://dashboard.heroku.com/apps) para que fuese posible desplegar la aplicación. Por último, el equipo ha utilizado Visual Studio Code como entorno de desarrollo para hacer los cambios necesarios de código.
+* Para el entorno de desarrollo el equipo ha trabajado con distintas herramientas: como primera herramienta a usar se ha elegido [Virtual Box](https://www.virtualbox.org/), es necesario tener un entorno Linux virtualizado para trabajar con Decide. 
+* También ha sido necesario el registro en [Travis ](https://travis-ci.com/) para realizar distintos tests sobre nuestro trabajar y poder encontrar errores. 
+* Se ha necesitado usar [heroku](https://dashboard.heroku.com/apps) para que fuese posible desplegar la aplicación. 
+* Como IDE, hemos utilizamosVisual Studio Code como entorno de desarrollo para hacer los cambios necesarios de código.
+
+Para la instalación de nuestro entorno de desarrollo se han seguido una serie de instrucciones:
+
+* Instalar pip, ya que será necesario en el futuro
+~~~
+sudo apt-get install python3 python3-venv python3-pip postgresql libpq-dev 
+~~~
+Modificar el archivo requirements.txt
+~~~
+Django==2.0
+pycryptodome==3.6.6
+djangorestframework==3.7.7
+django-cors-headers==2.1.0
+requests==2.18.4
+django-filter==1.1.0
+psycopg2==2.8.4
+django-rest-swagger==2.2.0
+coverage==4.5.2
+django-nose==1.4.6
+jsonnet==0.12.1
+~~~
+Y su posterior instalación
+~~~
+pip install -r requirements.txt 
+~~~
+Crear un entorno virtual para aislar el trabajo que hagamos
+~~~
+python3 -m venv "Nombre del entorno"
+source "Nombre del entorno"/bin/activate
+~~~
+Otro paso importante es crear nuestra base de datos postgreSQL con un usuario y una base da datos
+~~~
+sudo su - postgres  
+psql -c "create user decide with password 'decide'"
+psql -c "create database decidedb owner decide"
+psql -c "ALTER ROLE decide CREATEDB"
+~~~ 
+El siguiente paso será realizar la primera migración para preparar la base dedatos que utilizaremos:
+~~~ 
+./manage.py migrate
+./manage.py createsuperuser
+~~~ 
+Por último, hay que modificar local_settings.py
+~~~ 
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'decidedb',
+        'USER': 'decide',
+        'PASSWORD': 'decide',
+        'HOST': 'localhost',
+        'PORT': '5432',
+    }
+}
+BASEURL = 'http://localhost:8000'
+APIS = {
+    'authentication': BASEURL,
+    'base': BASEURL,
+    'booth': BASEURL,
+    'census': BASEURL,
+    'mixnet': BASEURL,
+    'postproc': BASEURL,
+    'store': BASEURL,
+    'visualizer': BASEURL,
+    'voting': BASEURL,
+}
+~~~ 
