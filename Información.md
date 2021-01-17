@@ -8,20 +8,21 @@ En el repositorio de este equipo se ha subido el proyecto del equipo Decide-RioT
 * Método sin paridad de los resultados: metodo que devolverá el resultado de las votaciones sin tener en cuenta la paridad de las personas presentadas a la votación.
 * Verificación del porcentaje representado en las elecciones:  este método se encarga de verificar si se cumple un porcentaje equilibrado entre hombres y mujeres (40% - 60%)
 * Método Sainte-Laguë:  este método devuelve el resultado de las votaciones ordenando los resultados por escaños o asientos, pero usando como divisores los números impares.
-* Diferentes tipos de votación:
-
+* Diferentes tipos de votación: método que devolverá el resultado de las votaciones, asignando mayor valor de postprocesado a aquellas opciones con las posiciones más altas en votación. La votación de orden consistirá en ordenar las opciones sugeridas siguiendo un criterio determinado. En caso de que todas las opciones empataran por una cantidad de votos menor a la suma de todas las puntuaciones posibles devolverá un mensaje de error.
+            
 Estas funciones se encontrarán más detalladamente en el apartado de [Desarrollo](https://github.com/RioTinto-PostProcesado/decide/wiki/Desarrollo)
 
 ### Indicadores del proyecto
 
 | Miembro del equipo | Horas | Commits | Loc | Test | Issues | Incremento |
 | --- | --- | --- | --- | --- | --- | --- |
-| José Manuel Escobar Ruesga | Horas | Commits | Loc | Test | Issues | Incremento |
-| Alejandro Gómez Caballero | Horas | Commits | Loc | Test | Issues | Incremento |
-| Pablo Leal Díaz | Horas | Commits | Loc | Test | Issues | Incremento |
-| Fernando López Morato | Horas | Commits | Loc | Test | Issues | Incremento |
-| Antonio Javier Moreno González | Horas | Commits | Loc | Test | Issues | Incremento |
-| Guillermo Pavón Vargas | Horas | Commits | Loc | Test | Issues | Incremento |
+| José Manuel Escobar Ruesga | Horas | 33 | Loc | 6 | 6 | Ordenar las votaciones |
+| Alejandro Gómez Caballero | Horas | 23 | Loc | 6 | 8 | Paridad de Resultados |
+| Pablo Leal Díaz | Horas | 17 | Loc | 6 | 8 | Recuento Borda y D'hondt |
+| Fernando López Morato | Horas | 13 | Loc | 6 | 9 | D'hondt y Ordenar las votaciones  |
+| Antonio Javier Moreno González | Horas | 22 | Loc | 6 | 6 | No paridad en resultados |
+| Guillermo Pavón Vargas | Horas | 27 | Loc | 6 | 6 | Sainte-Laguë |
+| **TOTAL** | Horas | 135 | Loc | 36 | 43 | Incremento |
 
 
 ## Integración con otros equipos
