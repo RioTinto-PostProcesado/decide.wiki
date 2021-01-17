@@ -16,18 +16,12 @@ Estas funciones se encontrarán más detalladamente en el apartado de [Desarroll
 
 | Miembro del equipo | Horas | Commits | Loc | Test | Issues | Incremento |
 | --- | --- | --- | --- | --- | --- | --- |
-| José Manuel Escobar Ruesga | Horas | 33 | Loc | 6 | 6 | Ordenar las votaciones |
-| Alejandro Gómez Caballero | Horas | 23 | Loc | 6 | 8 | Paridad de Resultados |
-| Pablo Leal Díaz | Horas | 17 | Loc | 6 | 8 | Recuento Borda y D'hondt |
-| Fernando López Morato | Horas | 13 | Loc | 6 | 9 | D'hondt y Ordenar las votaciones  |
-| Antonio Javier Moreno González | Horas | 22 | Loc | 6 | 6 | No paridad en resultados |
-| Guillermo Pavón Vargas | Horas | 27 | Loc | 6 | 6 | Sainte-Laguë |
+| José Manuel Escobar Ruesga | 63 | 33 | Loc | 6 | 6 | Ordenar las votaciones |
+| Alejandro Gómez Caballero | 60 | 23 | Loc | 6 | 8 | Paridad de Resultados |
+| Pablo Leal Díaz | 57 | 17 | Loc | 6 | 8 | Recuento Borda y D'hondt |
+| Fernando López Morato | 59 | 13 | Loc | 6 | 9 | D'hondt y Ordenar las votaciones  |
+| Antonio Javier Moreno González | 58 | 22 | Loc | 6 | 6 | No paridad en resultados |
+| Guillermo Pavón Vargas | 62 | 27 | Loc | 6 | 6 | Sainte-Laguë |
 | **TOTAL** | Horas | 135 | Loc | 36 | 43 | Incremento |
 
-
-## Integración con otros equipos
-
-* decide-full-tinto-cabina
-* decide-full-tinto-visualización
-* decide-full-tinto-votaciones
 
