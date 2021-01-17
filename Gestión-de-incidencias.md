@@ -20,6 +20,7 @@ Al crear las issues, los coordinadores asignan los siguientes campos:
   * documentation: creación de documentación, o añadir nueva información a lo ya creado.
   * enhacement: nuevas peticiones a implementar.
   * implementation: implementación de nuevas funcionalidades.
+  * deploy: commit para desplegar en master
 * Milestone: milestone para el que la incidencia ha sido asignada.
 * Estado: el cual se trata en el tablero de [ZenHub](https://github.com/RioTinto-PostProcesado/decide/issues/7#workspaces/posprocesado-tinto-5fecba2cdb28f10016dfe3a9/board?repos=325606287) y se le asigna un estado de
   * New issue: incidencia creada.
