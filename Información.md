@@ -22,6 +22,6 @@ Estas funciones se encontrarán más detalladamente en el apartado de [Desarroll
 | Fernando López Morato | 59 | 13 | Loc | 6 | 9 | D'hondt y Ordenar las votaciones  |
 | Antonio Javier Moreno González | 58 | 22 | Loc | 6 | 6 | No paridad en resultados |
 | Guillermo Pavón Vargas | 62 | 27 | Loc | 6 | 6 | Sainte-Laguë |
-| **TOTAL** | Horas | 135 | Loc | 36 | 43 | Incremento |
+| **TOTAL** | 359 | 135 | Loc | 36 | 43 | Incremento |
 
 
