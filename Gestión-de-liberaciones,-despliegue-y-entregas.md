@@ -68,5 +68,8 @@ Y por último la actualización del Dockerfile
 RUN git clone https://github.com/RioTinto-PostProcesado/decide.git .
 RUN pip install -r requirementsDocker.txt
 ~~~
-
-**QUEDA ULTIMA PARTE**
+Una vez realizada las configuraciones oportunas, los últimos pasos a realizar serían:
+~~~
+heroku create decide-full-tinto-postproc
+git push heroku master
+~~~
