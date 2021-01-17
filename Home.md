@@ -15,5 +15,5 @@
 * Guillermo Pavón Vargas
 
 ## Otros
-[Repositorio](https://github.com/RioTinto-PostProcesado/decide)
-[Sistema desplegado](https://decide-full-tinto-postproc.herokuapp.com/)
+* [Repositorio](https://github.com/RioTinto-PostProcesado/decide)
+* [Sistema desplegado](https://decide-full-tinto-postproc.herokuapp.com/)
