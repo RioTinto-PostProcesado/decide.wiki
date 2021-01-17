@@ -24,5 +24,5 @@ Estas funciones se encontrarán más detalladamente en el apartado de [Desarroll
 | Guillermo Pavón Vargas | 62 | 27 | Loc | 6 | 6 | Sainte-Laguë |
 | **TOTAL** | 359 | 135 | Loc | 36 | 43 | Incremento |
 
-* Loc: habiendo realizado de media una 340 líneas de código cada integrante del equipo y habiendo trabajado todos por igual, se considera que se ha superado el mínimo establecido de 240 líneas por miembro.
+* **Loc:** habiendo realizado de media una 340 líneas de código cada integrante del equipo y habiendo trabajado todos por igual, se considera que se ha superado el mínimo establecido de 240 líneas por miembro.
 
